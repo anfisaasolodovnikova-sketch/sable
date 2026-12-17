@@ -26,7 +26,7 @@ function write(key,value){try{localStorage.setItem('selected-works-'+key,JSON.st
 function toast(text){$('.toast')?.remove();const el=document.createElement('div');el.className='toast';el.setAttribute('role','status');el.textContent=text;document.body.append(el);setTimeout(()=>el.remove(),2800)}
 async function copy(txt){try{await navigator.clipboard.writeText(txt);toast('Copied to clipboard')}catch{toast('Select and copy the text manually')}}
 const back=(name)=>'<div class="backbar"><a href="/">Selected Digital Works</a><span>'+name+' · concept project</span></div>';
-const artwork=(name,alt,attrs='')=>'<img src="'+A+name+'.webp" alt="'+alt+'" '+attrs+'>';
+const artwork=(name,alt,attrs='')=>'<img src="'+inlineAssets[name]+'" alt="'+alt+'" '+attrs+'>';
 function modalClose(){const m=$('.modal');if(m)m.hidden=true}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){modalClose();const drawer=$('.cart-drawer');if(drawer)drawer.hidden=true}});
 function showModal(m){m.hidden=false;setTimeout(()=>m.querySelector('input,button')?.focus(),0)}
